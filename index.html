@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Senhas Seguras</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="generator-card">
+            <h1>🔐 Gerador de Senhas</h1>
+            <p class="subtitle">Crie senhas seguras e aleatórias</p>
+
+            <!-- Senha Gerada -->
+            <div class="password-display">
+                <input type="text" id="passwordInput" readonly placeholder="Sua senha aparecerá aqui">
+                <button id="copyBtn" class="btn-copy" title="Copiar senha">
+                    <span class="copy-icon">📋</span>
+                </button>
+            </div>
+
+            <!-- Força da Senha -->
+            <div class="strength-meter">
+                <div class="strength-bar">
+                    <div id="strengthFill" class="strength-fill"></div>
+                </div>
+                <span id="strengthText" class="strength-text">Força: -</span>
+            </div>
+
+            <!-- Opções de Configuração -->
+            <div class="options">
+                <div class="option-group">
+                    <label for="length">Comprimento: <span id="lengthValue">16</span></label>
+                    <input type="range" id="length" min="4" max="32" value="16">
+                </div>
+
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" id="uppercase" checked>
+                        <span>Letras Maiúsculas (A-Z)</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="lowercase" checked>
+                        <span>Letras Minúsculas (a-z)</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="numbers" checked>
+                        <span>Números (0-9)</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="symbols" checked>
+                        <span>Símbolos (!@#$%^&*)</span>
+                    </label>
+                </div>
+
+                <div class="option-group">
+                    <label for="excludeAmbiguous">
+                        <input type="checkbox" id="excludeAmbiguous">
+                        <span>Excluir caracteres ambíguos (i, l, 1, L, o, 0, O, etc)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="button-group">
+                <button id="generateBtn" class="btn btn-primary">Gerar Senha</button>
+                <button id="regenerateBtn" class="btn btn-secondary">Gerar Novamente</button>
+            </div>
+
+            <!-- Histórico -->
+            <div class="history-section">
+                <h3>📜 Histórico</h3>
+                <div id="historyList" class="history-list">
+                    <p class="empty-history">Nenhuma senha gerada ainda</p>
+                </div>
+                <button id="clearHistoryBtn" class="btn btn-small">Limpar Histórico</button>
+            </div>
+
+            <!-- Dicas de Segurança -->
+            <div class="tips-section">
+                <h3>💡 Dicas de Segurança</h3>
+                <ul class="tips-list">
+                    <li>Use senhas com pelo menos 12 caracteres</li>
+                    <li>Combine letras maiúsculas, minúsculas, números e símbolos</li>
+                    <li>Nunca reutilize senhas em diferentes contas</li>
+                    <li>Armazene suas senhas em um gerenciador seguro</li>
+                    <li>Altere suas senhas regularmente</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
